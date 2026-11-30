@@ -20,6 +20,10 @@ describe('GET /users/:id', () => {
   const res = await request(app).get('/users/999');
   expect(res.status).toBe(404);
 });
+  test('ne divulgue pas la technologie du serveur', async () => {
+  const res = await request(app).get('/users/1');
+  expect(res.headers['x-powered-by']).toBeUndefined();
+});
 
 test('retourne 400 pour un identifiant invalide', async () => {
   const res = await request(app).get('/users/abc');
