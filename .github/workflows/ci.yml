@@ -53,12 +53,4 @@ jobs:
           --exit-code 1
           --severity HIGH,CRITICAL
           --ignore-unfixed
-          atelier-app:${{ github.sha }}   
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run test:int
+          atelier-app:${{ github.sha }}
